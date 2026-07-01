@@ -1,0 +1,287 @@
+{
+  "server": {
+    "name": "sap-cpi-mcp-server",
+    "version": "1.0.0",
+    "description": "MCP server for SAP Cloud Integration (Integration Suite) OData APIs"
+  },
+  "apis": [
+    {
+      "name": "cpi",
+      "destination": "CPI_DESTINATION",
+      "pathPrefix": "/api/v1",
+      "entitySets": [
+        {
+          "entitySet": "IntegrationPackages",
+          "description": "SAP CPI integration packages (logical containers that group iFlows, value mappings, and other design-time artifacts)",
+          "category": "integration-content",
+          "keys": [{ "name": "Id", "type": "string" }],
+          "operations": {
+            "list": true,
+            "get": true,
+            "create": true,
+            "update": true,
+            "delete": true
+          },
+          "filterableProperties": ["Id", "Name", "Vendor", "Mode", "Version"]
+        },
+        {
+          "entitySet": "IntegrationDesigntimeArtifacts",
+          "description": "integration flow (iFlow) design-time definitions — the editable integration logic before deployment",
+          "category": "integration-content",
+          "keys": [
+            { "name": "Id", "type": "string" },
+            { "name": "Version", "type": "string" }
+          ],
+          "operations": {
+            "list": true,
+            "get": true,
+            "create": true,
+            "update": true,
+            "delete": true
+          },
+          "filterableProperties": ["Id", "Name", "PackageId", "Version"],
+          "navigationProperties": [
+            {
+              "name": "Resources",
+              "description": "the bundled files (BPMN XML, scripts, schemas, WSDL) inside an iFlow artifact",
+              "isCollection": true
+            },
+            {
+              "name": "Configurations",
+              "description": "externalized configuration parameters (endpoint URLs, credentials aliases, custom properties) of an iFlow",
+              "isCollection": true
+            }
+          ]
+        },
+        {
+          "entitySet": "IntegrationRuntimeArtifacts",
+          "description": "deployed (runtime) integration artifacts — check deployment status, version, and errors for running iFlows",
+          "category": "integration-content",
+          "keys": [{ "name": "Id", "type": "string" }],
+          "operations": {
+            "list": true,
+            "get": true,
+            "create": false,
+            "update": false,
+            "delete": false
+          },
+          "filterableProperties": ["Id", "Name", "Type", "Status", "Version"]
+        },
+        {
+          "entitySet": "ValueMappingDesigntimeArtifacts",
+          "description": "value mapping design-time artifacts — lookup tables that translate codes/identifiers between sender and receiver systems",
+          "category": "integration-content",
+          "keys": [
+            { "name": "Id", "type": "string" },
+            { "name": "Version", "type": "string" }
+          ],
+          "operations": {
+            "list": true,
+            "get": true,
+            "create": true,
+            "update": true,
+            "delete": true
+          },
+          "filterableProperties": ["Id", "Name", "PackageId"],
+          "navigationProperties": [
+            {
+              "name": "ValMapSchema",
+              "description": "the source-to-target mapping schema rows that define how values are translated",
+              "isCollection": true
+            }
+          ]
+        },
+        {
+          "entitySet": "MessageMappingDesigntimeArtifacts",
+          "description": "message mapping design-time artifacts — graphical structure-to-structure transformations between source and target message formats",
+          "category": "integration-content",
+          "keys": [
+            { "name": "Id", "type": "string" },
+            { "name": "Version", "type": "string" }
+          ],
+          "operations": {
+            "list": true,
+            "get": true,
+            "create": true,
+            "update": true,
+            "delete": true
+          },
+          "filterableProperties": ["Id", "Name", "PackageId"]
+        },
+        {
+          "entitySet": "ScriptCollectionDesigntimeArtifacts",
+          "description": "script collection design-time artifacts — reusable Groovy or JavaScript libraries shared across multiple iFlows",
+          "category": "integration-content",
+          "keys": [
+            { "name": "Id", "type": "string" },
+            { "name": "Version", "type": "string" }
+          ],
+          "operations": {
+            "list": true,
+            "get": true,
+            "create": true,
+            "update": true,
+            "delete": true
+          },
+          "filterableProperties": ["Id", "Name", "PackageId"]
+        },
+        {
+          "entitySet": "CustomTagConfigurations",
+          "description": "custom tag configurations — tenant-level labels used to categorize and filter integration packages",
+          "category": "integration-content",
+          "keys": [{ "name": "Id", "type": "string" }],
+          "operations": {
+            "list": true,
+            "get": true,
+            "create": true,
+            "update": true,
+            "delete": true
+          },
+          "filterableProperties": ["Id", "TagName"]
+        },
+        {
+          "entitySet": "BuildAndDeployStatus",
+          "description": "build and deploy task status — track whether an iFlow deployment is queued, running, or finished",
+          "category": "integration-content",
+          "keys": [{ "name": "TaskId", "type": "string" }],
+          "operations": {
+            "list": true,
+            "get": true,
+            "create": false,
+            "update": false,
+            "delete": false
+          }
+        },
+        {
+          "entitySet": "MessageProcessingLogs",
+          "description": "message processing logs — execution history for integration flows, used to debug failed messages or monitor processing status",
+          "category": "message-processing-logs",
+          "keys": [{ "name": "MessageGuid", "type": "string" }],
+          "operations": {
+            "list": true,
+            "get": true,
+            "create": false,
+            "update": false,
+            "delete": false
+          },
+          "filterableProperties": [
+            "MessageGuid",
+            "CorrelationId",
+            "ApplicationMessageId",
+            "ApplicationMessageType",
+            "IntegrationFlowName",
+            "Status",
+            "LogLevel",
+            "LogStart",
+            "LogEnd",
+            "Sender",
+            "Receiver"
+          ],
+          "navigationProperties": [
+            {
+              "name": "MessageProcessingLogAttachments",
+              "description": "payload and header attachments captured during message processing (useful for inspecting actual message content)",
+              "isCollection": true
+            },
+            {
+              "name": "ErrorInformations",
+              "description": "detailed error information including exception type and stack trace for failed message executions",
+              "isCollection": true
+            },
+            {
+              "name": "AdapterAttributes",
+              "description": "adapter-specific metadata (e.g. HTTP headers, file names, queue names) recorded by the sender/receiver adapter",
+              "isCollection": true
+            },
+            {
+              "name": "CustomHeaderProperties",
+              "description": "custom header properties set during iFlow processing via Content Modifier or Script steps",
+              "isCollection": true
+            },
+            {
+              "name": "MessageStoreEntries",
+              "description": "persisted message store entries linked to this processing log (messages stored via Persist step)",
+              "isCollection": true
+            }
+          ]
+        },
+        {
+          "entitySet": "DataStoreEntries",
+          "description": "data store entries — key-value records persisted by iFlows for cross-message data sharing or temporary storage",
+          "category": "message-stores",
+          "keys": [
+            { "name": "Id", "type": "string" },
+            { "name": "DataStoreName", "type": "string" },
+            { "name": "IntegrationFlow", "type": "string" },
+            { "name": "Type", "type": "string" }
+          ],
+          "operations": {
+            "list": true,
+            "get": true,
+            "create": false,
+            "update": false,
+            "delete": true
+          },
+          "filterableProperties": ["DataStoreName", "IntegrationFlow", "Type", "Status"]
+        },
+        {
+          "entitySet": "Variables",
+          "description": "integration flow variables — runtime variables persisted between iFlow executions (e.g. timestamps, counters, delta tokens)",
+          "category": "message-stores",
+          "keys": [
+            { "name": "VariableName", "type": "string" },
+            { "name": "IntegrationFlow", "type": "string" }
+          ],
+          "operations": {
+            "list": true,
+            "get": true,
+            "create": false,
+            "update": false,
+            "delete": false
+          },
+          "filterableProperties": ["VariableName", "IntegrationFlow", "Visibility"]
+        },
+        {
+          "entitySet": "NumberRanges",
+          "description": "number range configurations — auto-incrementing counters used to generate unique sequence numbers in iFlows",
+          "category": "message-stores",
+          "keys": [{ "name": "Name", "type": "string" }],
+          "operations": {
+            "list": true,
+            "get": true,
+            "create": false,
+            "update": false,
+            "delete": false
+          }
+        },
+        {
+          "entitySet": "UserCredentials",
+          "description": "user credential artifacts — stored username/password pairs deployed as security material for basic-auth connections",
+          "category": "security-content",
+          "keys": [{ "name": "Name", "type": "string" }],
+          "operations": {
+            "list": true,
+            "get": true,
+            "create": true,
+            "update": true,
+            "delete": true
+          },
+          "filterableProperties": ["Name", "Kind", "Status"]
+        },
+        {
+          "entitySet": "SecureParameters",
+          "description": "secure parameter artifacts — encrypted key-value entries referenced in iFlow externalized parameters to store sensitive configuration values",
+          "category": "security-content",
+          "keys": [{ "name": "Name", "type": "string" }],
+          "operations": {
+            "list": true,
+            "get": true,
+            "create": true,
+            "update": true,
+            "delete": true
+          }
+        }
+      ]
+    }
+  ]
+}

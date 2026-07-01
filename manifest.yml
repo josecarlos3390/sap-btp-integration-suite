@@ -1,0 +1,18 @@
+---
+applications:
+  - name: cpi-mcp-8b24e96etrial
+    memory: 512M
+    disk_quota: 1G
+    buildpacks:
+      - nodejs_buildpack
+    command: npm run start:http
+    health-check-type: http
+    health-check-http-endpoint: /health
+    env:
+      MCP_TRANSPORT: http
+      LOG_LEVEL: info
+      API_CONFIG_FILE: api-config.json
+    services:
+      - sap-cpi-mcp-server-dest
+      - sap-cpi-mcp-server-conn
+      - sap-cpi-mcp-server-xsua

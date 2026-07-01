@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "cpi": {
+      "command": "cmd",
+      "args": [
+        "/c",
+        "D:\\ProyectosPython\\sap-cpi-mcp-server\\start-stdio.cmd"
+      ]
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "sap-cpi-mcp-server",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "start": "node node_modules/odata-mcp-proxy/dist/cli.js",
+    "start:http": "MCP_TRANSPORT=http node node_modules/odata-mcp-proxy/dist/cli.js",
+    "start:stdio": "MCP_TRANSPORT=stdio node node_modules/odata-mcp-proxy/dist/cli.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "odata-mcp-proxy": "^1.0.4"
+  }
+}
