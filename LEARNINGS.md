@@ -8,7 +8,8 @@ Para el análisis detallado de un caso particular, ver los documentos enlazados 
 ## Índice
 
 1. [SAP Cloud Integration / CPI: Retry controlado con JMS](#1-sap-cloud-integration--cpi-retry-controlado-con-jms)
-2. [Cómo agregar nuevas lecciones](#2-cómo-agregar-nuevas-lecciones)
+2. [Arquitectura y referencia del proyecto](#2-arquitectura-y-referencia-del-proyecto)
+3. [Cómo agregar nuevas lecciones](#3-cómo-agregar-nuevas-lecciones)
 
 ---
 
@@ -135,7 +136,24 @@ Si aparece `Cannot update the artifact as it is locked`:
 
 ---
 
-## 2. Cómo agregar nuevas lecciones
+## 2. Arquitectura y referencia del proyecto
+
+Documentación de referencia para entender el proyecto completo, los iFlows, endpoints, colas y modelo de datos de SAP B1.
+
+| Documento | Descripción |
+|-----------|-------------|
+| [`README.md`](../README.md) | Visión general del proyecto, arquitectura, estado actual y próximos pasos. |
+| [`docs/encola-desde-service-layer.md`](docs/encola-desde-service-layer.md) | Flujo HTTPS → JMS de entrada. |
+| [`docs/b1-modelo-datos.md`](docs/b1-modelo-datos.md) | Entidades de SAP Business One utilizadas y previstas. |
+| [`docs/catalogo-endpoints-colas.md`](docs/catalogo-endpoints-colas.md) | Endpoints HTTPS, colas JMS y Data Stores del proyecto. |
+| [`docs/iflow-connections-analysis.md`](docs/iflow-connections-analysis.md) | Análisis detallado de conexiones BPMN del iFlow `solicitudTransfSAPB1`. |
+| [`docs/reintentos-jms-mail-fix.md`](docs/reintentos-jms-mail-fix.md) | Fix aplicado al manejo de reintentos y notificaciones por mail. |
+| [`README-DEPLOY.md`](../README-DEPLOY.md) | Guía de despliegue del servidor MCP en Cloud Foundry. |
+| [`propuesta-cotizacion.md`](../propuesta-cotizacion.md) | Propuesta comercial con estimación de horas e inversión. |
+
+---
+
+## 3. Cómo agregar nuevas lecciones
 
 1. Crear un documento detallado en `docs/<tema>-<fecha>.md`.
 2. Agregar una entrada en el **Índice** de este archivo.
@@ -144,4 +162,4 @@ Si aparece `Cannot update the artifact as it is locked`:
 
 ---
 
-*Última actualización: 2026-06-23*
+*Última actualización: 2026-06-26*
